@@ -22,10 +22,15 @@ const productSchema = new Schema(
       required: false,
       trim: true,
     },
-  },
+      userId: {
+      type: Schema.Types.ObjectId,
+      required: true,
+      ref: 'User',
+    },
+},
   { timestamp: true, versionKey: false },
 );
 
-productSchema.index({ tag: 1 });
+productSchema.index({ userId: 1, tag: 1 });
 
 export const Product = model('Product', productSchema, 'products');
