@@ -18,6 +18,10 @@ const userSchema = new Schema(
       type: String,
       required: true,
       minlength: 8,
+    },
+    avatar: {
+      type: String,
+      default: 'https://ac.goit.global/fullstack/react/default-avatar.jpg',
     }
   },
   { timestamps: true, versionKey: false }
@@ -26,6 +30,9 @@ const userSchema = new Schema(
 userSchema.pre('save', function() {
   if (!this.username) {
     this.username = this.email;
+  }
+  if (!this.avatar) {
+    this.avatar = 'https://ac.goit.global/fullstack/react/default-avatar.jpg';
   }
 });
 

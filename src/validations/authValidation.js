@@ -14,7 +14,7 @@ export const loginUserSchema = {
     password: Joi.string().trim().required()
   })
 };
-/*
+
 export const requestResetEmailSchema = {
   [Segments.BODY]: Joi.object({
     email: Joi.string().trim().email().lowercase().required()
@@ -27,4 +27,3 @@ export const resetPasswordSchema = {
     token: Joi.string().required()
   })
 };
-*/

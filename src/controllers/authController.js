@@ -1,14 +1,14 @@
 import bcrypt from 'bcrypt';
 import createHttpError from 'http-errors';
 import { isValidObjectId } from 'mongoose';
-// import jwt from 'jsonwebtoken';
-// import handlebars from 'handlebars';
-// import path from 'node:path';
-// import fs from 'node:fs/promises';
+import jwt from 'jsonwebtoken';
+import handlebars from 'handlebars';
+import path from 'node:path';
+import fs from 'node:fs/promises';
 import { User } from '../models/user.js';
 import { Session } from '../models/session.js';
 import { createSession, setSessionCookies, SESSION_COOKIE_OPTIONS } from '../services/auth.js';
-// import { sendEmail } from '../utils/sendMail.js';
+ import { sendEmail } from '../utils/sendMail.js';
 
 const EMAIL_IN_USE = 'Email in use';
 const INVALID_CREDENTIALS = 'Invalid credentials';
@@ -109,7 +109,7 @@ export const refreshUserSession = async (req, res) => {
 
   res.status(200).json({ message: 'Session refreshed successfully' });
 };
-/*
+
 export const requestResetEmail = async (req, res) => {
   const { email } = req.body;
     // this is for testing only
@@ -136,7 +136,7 @@ export const requestResetEmail = async (req, res) => {
   const resetToken = jwt.sign(
     { sub: user._id, email },
     process.env.JWT_SECRET,
-    { expiresIn: '15m' }
+    { expiresIn: '20m' }
   );
     // this is for testing only
   // if (!isProd) {
@@ -202,4 +202,4 @@ export const resetPassword = async (req, res) => {
     message: 'Password reset successfully'
   });
 };
-*/
+
